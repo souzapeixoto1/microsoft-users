@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificador de Usuários Inativos do AD</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Verificador de Usuários Inativos do AD</h1>
+            <p>Encontre contas de usuário que não fazem login há mais de um ano.</p>
+        </header>
+
+        <div class="actions">
+            <form action="/buscar" method="post">
+                <button type="submit">Buscar Usuários Inativos</button>
+            </form>
+        </div>
+
+        {% if users %}
+        <div class="results">
+            <h2>Resultados</h2>
+            {% if users|length > 0 %}
+                <div class="export-action">
+                    <form action="/exportar" method="post">
+                        <button type="submit" class="export-button">Exportar para Excel</button>
+                    </form>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome de Usuário</th>
+                            <th>Nome Completo</th>
+                            <th>Email</th>
+                            <th>Último Logon</th>
+                            <th>Descrição</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td>{{ user['Nome de Usuário'] }}</td>
+                            <td>{{ user['Nome Completo'] }}</td>
+                            <td>{{ user['Email'] }}</td>
+                            <td>{{ user['Último Logon'] }}</td>
+                            <td>{{ user['Descrição'] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>Nenhum usuário inativo encontrado.</p>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">
+            <h2>Ocorreu um erro</h2>
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+
+    </div>
+</body>
+</html>
