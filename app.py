@@ -55,5 +55,67 @@ def exportar_excel():
     except Exception as e:
         return f"Ocorreu um erro ao gerar o arquivo Excel: {e}", 500
 
+@app.route('/cafe')
+def cafe_page():
+    menu_items = [
+        {
+            "id": 1,
+            "name": "Café Expresso",
+            "description": "Um café forte e encorpado para começar o dia.",
+            "price": 5.00,
+            "category": "drinks"
+        },
+        {
+            "id": 2,
+            "name": "Cappuccino",
+            "description": "Expresso com leite vaporizado e espuma cremosa.",
+            "price": 8.50,
+            "category": "drinks"
+        },
+        {
+            "id": 3,
+            "name": "Latte",
+            "description": "Café suave com bastante leite.",
+            "price": 9.00,
+            "category": "drinks"
+        },
+        {
+            "id": 4,
+            "name": "Pão de Queijo",
+            "description": "Tradicional pão de queijo mineiro, quentinho.",
+            "price": 4.50,
+            "category": "food"
+        },
+        {
+            "id": 5,
+            "name": "Bolo de Cenoura",
+            "description": "Fatia generosa com cobertura de chocolate.",
+            "price": 12.00,
+            "category": "food"
+        },
+        {
+            "id": 6,
+            "name": "Sanduíche Natural",
+            "description": "Pão integral, frango, alface e tomate.",
+            "price": 15.00,
+            "category": "food"
+        },
+        {
+            "id": 7,
+            "name": "Chá Gelado",
+            "description": "Refrescante chá de pêssego com limão.",
+            "price": 7.00,
+            "category": "drinks"
+        },
+         {
+            "id": 8,
+            "name": "Croissant",
+            "description": "Massa folhada amanteigada.",
+            "price": 10.00,
+            "category": "food"
+        }
+    ]
+    return render_template('cafe.html', menu_items=menu_items)
+
 if __name__ == '__main__':
     app.run(debug=True)

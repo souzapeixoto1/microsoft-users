@@ -1,0 +1,108 @@
+/* Café do Zé specific styles */
+
+.cafe-body {
+    font-family: 'Georgia', serif;
+    background-color: #f5ebe0;
+    color: #4b3621;
+}
+
+.cafe-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #fffaf0;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+.cafe-header {
+    text-align: center;
+    padding: 40px 0;
+    background-color: #4b3621;
+    color: #f5ebe0;
+    margin-bottom: 30px;
+    border-radius: 5px;
+}
+
+.cafe-header h1 {
+    font-size: 3em;
+    margin: 0;
+}
+
+.cafe-header p {
+    font-size: 1.2em;
+    font-style: italic;
+}
+
+/* Menu Controls */
+.menu-controls {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    background-color: #d2b48c;
+    color: #4b3621;
+    border: none;
+    padding: 10px 20px;
+    margin: 0 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    border-radius: 20px;
+}
+
+.filter-btn:hover, .filter-btn.active {
+    background-color: #a0522d;
+    color: white;
+}
+
+/* Menu Grid */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.menu-item {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s;
+    padding: 15px;
+    text-align: center;
+}
+
+.menu-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.item-name {
+    font-size: 1.4em;
+    font-weight: bold;
+    margin: 10px 0;
+    color: #4b3621;
+}
+
+.item-desc {
+    color: #666;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+}
+
+.item-price {
+    font-size: 1.2em;
+    color: #a0522d;
+    font-weight: bold;
+}
+
+.item-category {
+    display: inline-block;
+    padding: 3px 8px;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    font-size: 0.8em;
+    color: #888;
+    margin-bottom: 5px;
+}

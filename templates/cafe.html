@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café do Zé - Menu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='cafe.css') }}">
+</head>
+<body class="cafe-body">
+
+    <div class="cafe-container">
+        <header class="cafe-header">
+            <h1>Café do Zé</h1>
+            <p>O melhor café da cidade, feito com carinho para você.</p>
+        </header>
+
+        <div class="menu-controls">
+            <button class="filter-btn active" data-filter="all" onclick="filterMenu('all')">Todos</button>
+            <button class="filter-btn" data-filter="drinks" onclick="filterMenu('drinks')">Bebidas</button>
+            <button class="filter-btn" data-filter="food" onclick="filterMenu('food')">Comidas</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+            {% for item in menu_items %}
+            <div class="menu-item" data-category="{{ item.category }}">
+                <span class="item-category">
+                    {% if item.category == 'drinks' %}Bebida{% else %}Comida{% endif %}
+                </span>
+                <div class="item-name">{{ item.name }}</div>
+                <div class="item-desc">{{ item.description }}</div>
+                <div class="item-price">R$ {{ "%.2f"|format(item.price) }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        function filterMenu(category) {
+            // Update active button state
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-filter') === category) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Filter items
+            const items = document.querySelectorAll('.menu-item');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
